@@ -13,28 +13,13 @@ body {
     font-family: 'Segoe UI', cursive;
     text-align: center;
     background: radial-gradient(circle at center, #3a0ca3, #240046, #10002b);
-    animation: bgMove 10s infinite alternate ease-in-out;
     color: white;
 }
 
-@keyframes bgMove {
-    0% { background-position: center; }
-    100% { background-position: top; }
-}
-
-/* Soft glowing overlay */
-body::before {
-    content: "";
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(circle, rgba(255,105,180,0.2), transparent);
-    animation: pulse 4s infinite alternate;
-}
-
-@keyframes pulse {
-    from { opacity: 0.3; }
-    to { opacity: 0.6; }
+/* Glow animation */
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff66cc; }
+    to { text-shadow: 0 0 30px #ff33cc; }
 }
 
 /* Intro */
@@ -42,7 +27,6 @@ body::before {
     position: fixed;
     width: 100%;
     height: 100%;
-    background: transparent;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -51,7 +35,7 @@ body::before {
 }
 
 #intro h1 {
-    font-size: 40px;
+    font-size: 32px;
     color: #ffccff;
     animation: glow 2s infinite alternate;
 }
@@ -69,56 +53,45 @@ body::before {
 /* Main */
 #main {
     display: none;
-    padding-top: 100px;
+    padding-top: 80px;
 }
 
 h2 {
-    font-size: 45px;
+    font-size: 35px;
     color: #ffd6ff;
 }
 
 .name {
-    font-size: 55px;
+    font-size: 45px;
     font-weight: bold;
     color: #ff4dff;
-    text-shadow: 0 0 20px #ff66cc, 0 0 40px #ff33cc;
     animation: glow 2s infinite alternate;
 }
 
 p {
-    font-size: 22px;
+    font-size: 18px;
     margin: 20px;
 }
 
 button {
-    padding: 12px 25px;
+    padding: 10px 20px;
     border: none;
-    border-radius: 25px;
+    border-radius: 20px;
     background: #ff66cc;
     color: white;
-    font-size: 18px;
+    font-size: 16px;
     cursor: pointer;
 }
 
-/* Floating Flowers & Sparkles */
-.flower, .sparkle {
+/* Floating Flowers */
+.flower {
     position: absolute;
-    animation: float 8s linear infinite;
-}
-
-.sparkle {
-    font-size: 15px;
-    animation-duration: 5s;
+    animation: float 10s linear infinite;
 }
 
 @keyframes float {
-    0% { transform: translateY(100vh) rotate(0deg); }
-    100% { transform: translateY(-10vh) rotate(360deg); }
-}
-
-@keyframes glow {
-    from { text-shadow: 0 0 10px #ff66cc; }
-    to { text-shadow: 0 0 30px #ff33cc; }
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-10vh); }
 }
 </style>
 </head>
@@ -127,7 +100,7 @@ button {
 
 <div id="intro">
     <h1>🌸 A Magical Surprise For Swati 💖 🌸</h1>
-    <button id="enterBtn" onclick="start()">Enter ✨</button>
+    <button id="enterBtn">Enter ✨</button>
 </div>
 
 <div id="main">
@@ -138,41 +111,54 @@ button {
         May your life bloom beautifully 🌸✨<br><br>
         Our bond is as pure as the colors of Phulera Dooj 💛
     </p>
-    <button onclick="playMusic()">Play Music 🎶</button>
+    <button id="musicBtn">Play / Pause Music 🎶</button>
 </div>
 
-<audio id="music" loop>
+<!-- IMPORTANT: playsinline added -->
+<audio id="music" loop playsinline preload="auto">
     <source src="Phool.mp3" type="audio/mp3">
 </audio>
 
 <script>
-function start(){
-    document.getElementById("intro").style.display = "none";
-    document.getElementById("main").style.display = "block";
-}
 
-function playMusic(){
-    document.getElementById("music").play();
-}
+const intro = document.getElementById("intro");
+const main = document.getElementById("main");
+const enterBtn = document.getElementById("enterBtn");
+const musicBtn = document.getElementById("musicBtn");
+const music = document.getElementById("music");
 
-/* Flowers */
-for(let i=0;i<30;i++){
+/* Enter + Unlock Music */
+enterBtn.addEventListener("click", function() {
+
+    intro.style.display = "none";
+    main.style.display = "block";
+
+    music.play().then(() => {
+        console.log("Music started");
+    }).catch(() => {
+        console.log("User interaction required again");
+    });
+});
+
+/* Play / Pause Button */
+musicBtn.addEventListener("click", function() {
+    if (music.paused) {
+        music.play();
+    } else {
+        music.pause();
+    }
+});
+
+/* Flowers (lightweight for phone) */
+for(let i=0;i<20;i++){
     let flower=document.createElement("div");
     flower.classList.add("flower");
     flower.innerHTML="🌸";
     flower.style.left=Math.random()*100+"vw";
-    flower.style.fontSize=(20+Math.random()*20)+"px";
+    flower.style.fontSize=(15+Math.random()*20)+"px";
     document.body.appendChild(flower);
 }
 
-/* Sparkles */
-for(let i=0;i<25;i++){
-    let sparkle=document.createElement("div");
-    sparkle.classList.add("sparkle");
-    sparkle.innerHTML="✨";
-    sparkle.style.left=Math.random()*100+"vw";
-    document.body.appendChild(sparkle);
-}
 </script>
 
 </body>
