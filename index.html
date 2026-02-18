@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Phulera Dooj Swati 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', cursive;
+    text-align: center;
+    background: radial-gradient(circle at center, #3a0ca3, #240046, #10002b);
+    animation: bgMove 10s infinite alternate ease-in-out;
+    color: white;
+}
+
+@keyframes bgMove {
+    0% { background-position: center; }
+    100% { background-position: top; }
+}
+
+/* Soft glowing overlay */
+body::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,105,180,0.2), transparent);
+    animation: pulse 4s infinite alternate;
+}
+
+@keyframes pulse {
+    from { opacity: 0.3; }
+    to { opacity: 0.6; }
+}
+
+/* Intro */
+#intro {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 10;
+}
+
+#intro h1 {
+    font-size: 40px;
+    color: #ffccff;
+    animation: glow 2s infinite alternate;
+}
+
+#enterBtn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #ff66cc;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* Main */
+#main {
+    display: none;
+    padding-top: 100px;
+}
+
+h2 {
+    font-size: 45px;
+    color: #ffd6ff;
+}
+
+.name {
+    font-size: 55px;
+    font-weight: bold;
+    color: #ff4dff;
+    text-shadow: 0 0 20px #ff66cc, 0 0 40px #ff33cc;
+    animation: glow 2s infinite alternate;
+}
+
+p {
+    font-size: 22px;
+    margin: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #ff66cc;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* Floating Flowers & Sparkles */
+.flower, .sparkle {
+    position: absolute;
+    animation: float 8s linear infinite;
+}
+
+.sparkle {
+    font-size: 15px;
+    animation-duration: 5s;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); }
+    100% { transform: translateY(-10vh) rotate(360deg); }
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff66cc; }
+    to { text-shadow: 0 0 30px #ff33cc; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">
+    <h1>🌸 A Magical Surprise For Swati 💖 🌸</h1>
+    <button id="enterBtn" onclick="start()">Enter ✨</button>
+</div>
+
+<div id="main">
+    <h2>🌸 Happy Phulera Dooj 🌸</h2>
+    <div class="name">Swati 💖</div>
+    <p>
+        On this divine festival of flowers,<br>
+        May your life bloom beautifully 🌸✨<br><br>
+        Our bond is as pure as the colors of Phulera Dooj 💛
+    </p>
+    <button onclick="playMusic()">Play Music 🎶</button>
+</div>
+
+<audio id="music" loop>
+    <source src="Phool.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function start(){
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("main").style.display = "block";
+}
+
+function playMusic(){
+    document.getElementById("music").play();
+}
+
+/* Flowers */
+for(let i=0;i<30;i++){
+    let flower=document.createElement("div");
+    flower.classList.add("flower");
+    flower.innerHTML="🌸";
+    flower.style.left=Math.random()*100+"vw";
+    flower.style.fontSize=(20+Math.random()*20)+"px";
+    document.body.appendChild(flower);
+}
+
+/* Sparkles */
+for(let i=0;i<25;i++){
+    let sparkle=document.createElement("div");
+    sparkle.classList.add("sparkle");
+    sparkle.innerHTML="✨";
+    sparkle.style.left=Math.random()*100+"vw";
+    document.body.appendChild(sparkle);
+}
+</script>
+
+</body>
+</html>
